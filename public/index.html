@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111114">
+  <title>AVIATOR X — Demo</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span>AVIATOR</span><b>X</b></a>
+    <div class="top-right">
+      <span class="demo-pill">VIRTUAL CREDITS · DEMO</span>
+      <span id="balance" class="balance">1,000 credits</span>
+      <button id="logoutBtn" class="ghost hidden">Log out</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="game-column">
+      <div class="game-card">
+        <div class="game-head"><span class="live-dot"></span> LIVE DEMO ROUND <span id="roundNo">#—</span></div>
+        <div class="sky" id="sky">
+          <div class="stars"></div>
+          <div class="multiplier" id="multiplier">1.00<span>x</span></div>
+          <div class="status" id="status">CONNECTING TO FLIGHT…</div>
+          <div class="flight-path"></div>
+          <div class="plane" id="plane">✈</div>
+          <div class="crash-text hidden" id="crashText">FLEW AWAY!</div>
+        </div>
+        <div class="history" id="history"><span class="muted">Recent rounds</span></div>
+      </div>
+
+      <div class="bet-card">
+        <div class="bet-title">YOUR DEMO BET</div>
+        <div class="bet-controls">
+          <div class="amount-control">
+            <label for="amount">Stake (virtual credits)</label>
+            <input id="amount" type="number" min="1" max="5000" value="50">
+            <div class="quick-amounts">
+              <button data-amount="10">10</button><button data-amount="50">50</button>
+              <button data-amount="100">100</button><button data-amount="500">500</button>
+            </div>
+          </div>
+          <div class="action-area">
+            <button id="betBtn" class="primary">PLACE DEMO BET</button>
+            <button id="cashoutBtn" class="cashout" disabled>CASH OUT</button>
+            <div id="betMessage" class="message">Sign in to play with virtual credits.</div>
+          </div>
+        </div>
+      </div>
+      <p class="disclaimer">AVIATOR X is a fictional demo. Credits have no cash value. No deposits, withdrawals or real-money wagering.</p>
+    </section>
+
+    <aside class="side-column">
+      <section class="panel auth-panel" id="authPanel">
+        <div class="tabs"><button class="tab active" data-tab="login">LOG IN</button><button class="tab" data-tab="register">SIGN UP</button></div>
+        <form id="authForm">
+          <label>Username</label><input id="username" minlength="3" maxlength="20" required placeholder="Your username" autocomplete="username">
+          <label>Password</label><input id="password" type="password" minlength="8" required placeholder="At least 8 characters" autocomplete="current-password">
+          <button class="primary full" id="authSubmit">LOG IN</button>
+          <p id="authMessage" class="message"></p>
+        </form>
+      </section>
+
+      <section class="panel profile-panel hidden" id="profilePanel">
+        <div class="panel-title">PLAYER PROFILE</div>
+        <div class="avatar">✦</div>
+        <h2 id="playerName">Player</h2>
+        <p class="muted">Demo pilot</p>
+        <div class="profile-balance"><span>VIRTUAL BALANCE</span><strong id="profileBalance">1,000</strong></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">ROUND PLAYERS</div>
+        <div class="players-head"><span>PLAYER</span><span>STAKE</span><span>RESULT</span></div>
+        <div id="players" class="players"><p class="muted">Waiting for players…</p></div>
+      </section>
+      <section class="panel how-panel">
+        <div class="panel-title">HOW TO PLAY</div>
+        <ol>
+          <li>Sign up to receive 1,000 virtual credits.</li>
+          <li>Place a demo bet while the round is waiting.</li>
+          <li>When the plane flies, cash out before it crashes.</li>
+          <li>Demo credits have no monetary value.</li>
+        </ol>
+      </section>
+    </aside>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
